@@ -1,254 +1,215 @@
-
 <!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integrated Operations Platform – MOCKUP</title>  <!-- MOCKUP NOTICE -->  <meta name="description" content="This is a visual and interactive mockup of a potential unified frontend. No real backend connections exist." />  <style>
-    :root {
-      --bg: #0b0f14;
-      --panel: #121821;
-      --border: #1f2a37;
-      --accent: #3b82f6;
-      --good: #22c55e;
-      --warn: #f59e0b;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
+  <title>Unified Operations System – MOCKUP</title>
+  <meta name="description" content="Executive-grade mockup of a unified operations system for interagency task forces. Visual simulation only." />  <style>
+    :root{
+      --bg:#0b0f14;--panel:#121821;--border:#1f2a37;--accent:#3b82f6;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--text:#e5e7eb;--muted:#9ca3af;
     }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;background:var(--bg);color:var(--text)}
+    header{padding:14px 16px;background:linear-gradient(90deg,#0f172a,#020617);border-bottom:1px solid var(--border)}
+    header h1{margin:0;font-size:18px}
+    header p{margin:4px 0 0;font-size:12px;color:var(--warn)}
 
-    * { box-sizing: border-box; }
+    .topbar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .topbar .right{display:flex;gap:8px;align-items:center}
+    .pill{background:#020617;border:1px solid var(--border);padding:6px 10px;border-radius:999px;font-size:12px}
+    .search{background:#020617;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px}
+    .select{background:#020617;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:999px}
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
+    .app{display:flex;min-height:calc(100vh - 64px)}
+    nav{width:260px;background:#020617;border-right:1px solid var(--border);padding:12px}
+    nav .group{margin-bottom:10px}
+    nav h4{margin:8px 0;font-size:12px;color:var(--muted)}
+    nav button{width:100%;background:transparent;border:1px solid var(--border);color:var(--text);padding:10px;margin-bottom:6px;text-align:left;border-radius:6px;cursor:pointer}
+    nav button.active,nav button:hover{background:var(--panel);border-color:var(--accent)}
 
-    header {
-      padding: 14px 16px;
-      background: linear-gradient(90deg, #0f172a, #020617);
-      border-bottom: 1px solid var(--border);
-    }
+    main{flex:1;padding:16px;overflow-y:auto}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+    .panel h2{margin-top:0;font-size:18px}
+    .panel h3{margin-bottom:6px}
 
-    header h1 {
-      margin: 0;
-      font-size: 18px;
-    }
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:#020617;border:1px solid var(--border);padding:12px;border-radius:10px}
+    .card strong{font-size:18px;display:block}
+    .badge{display:inline-block;font-size:11px;padding:2px 6px;border-radius:4px;background:var(--border);color:var(--muted)}
+    .good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 
-    header p {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: var(--warn);
-    }
+    .table{width:100%;border-collapse:collapse;font-size:13px}
+    .table th,.table td{border-bottom:1px solid var(--border);padding:8px;text-align:left}
+    .table th{color:var(--muted);font-weight:600}
 
-    .app {
-      display: flex;
-      min-height: calc(100vh - 64px);
-    }
+    .timeline{border-left:2px solid var(--border);padding-left:10px}
+    .event{margin-bottom:10px}
+    .event .t{font-size:11px;color:var(--muted)}
 
-    nav {
-      width: 220px;
-      background: #020617;
-      border-right: 1px solid var(--border);
-      padding: 12px;
-    }
+    .chat-log{height:220px;background:#020617;border:1px solid var(--border);border-radius:8px;padding:8px;font-family:monospace;font-size:12px;overflow-y:auto}
+    .chat-input{display:flex;gap:6px;margin-top:8px}
+    .chat-input input{flex:1;background:#020617;border:1px solid var(--border);color:var(--text);padding:8px;border-radius:6px}
+    .chat-input button{background:var(--accent);border:none;color:white;padding:8px 12px;border-radius:6px;cursor:pointer}
 
-    nav button {
-      width: 100%;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px;
-      margin-bottom: 8px;
-      text-align: left;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+    .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+    .filters select,.filters input{background:#020617;border:1px solid var(--border);color:var(--text);padding:6px;border-radius:6px}
 
-    nav button.active,
-    nav button:hover {
-      background: var(--panel);
-      border-color: var(--accent);
-    }
+    .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .lane{background:#020617;border:1px solid var(--border);border-radius:8px;padding:8px}
+    .lane h4{margin:0 0 6px 0;font-size:13px;color:var(--muted)}
+    .task{background:#121821;border:1px solid var(--border);border-radius:6px;padding:6px;margin-bottom:6px;font-size:12px}
 
-    main {
-      flex: 1;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .panel h2 {
-      margin-top: 0;
-      font-size: 18px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .stat {
-      background: #020617;
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 8px;
-    }
-
-    .stat strong {
-      font-size: 20px;
-      display: block;
-    }
-
-    .chat-log {
-      height: 240px;
-      background: #020617;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      font-family: monospace;
-      font-size: 12px;
-      overflow-y: auto;
-    }
-
-    .chat-input {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .chat-input input {
-      flex: 1;
-      background: #020617;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px;
-      border-radius: 6px;
-    }
-
-    .chat-input button {
-      background: var(--accent);
-      border: none;
-      color: white;
-      padding: 8px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--border);
-      color: var(--muted);
-    }
-
-    /* Mobile */
-    @media (max-width: 720px) {
-      .app { flex-direction: column; }
-      nav {
-        width: 100%;
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-      }
-      nav button {
-        white-space: nowrap;
-        flex: 1;
-      }
-    }
+    @media(max-width:820px){.app{flex-direction:column}nav{width:100%;display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap;flex:1}}
   </style></head>
-<body><header>
-  <h1>Integrated Operations Platform</h1>
-  <p>MOCKUP ONLY — Visual simulation of a unified ELK‑centric frontend</p>
+<body>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>Unified Operations System</h1>
+      <p>MOCKUP ONLY — Executive & operational visualization for interagency task force coordination</p>
+    </div>
+    <div class="right">
+      <input class="search" placeholder="Global search (ops, intel, tickets)" />
+      <select class="select"><option>Role: Operator</option><option>Role: Executive</option><option>Role: Oversight</option></select>
+      <span class="pill">Groups: 14</span>
+    </div>
+  </div>
 </header><div class="app">
   <nav>
-    <button class="active" onclick="show('dashboard', this)">📊 Dashboard</button>
-    <button onclick="show('projects', this)">📋 Projects</button>
-    <button onclick="show('tickets', this)">🎫 Tickets</button>
-    <button onclick="show('chat', this)">💬 Secure Chat</button>
-    <button onclick="show('about', this)">ℹ About</button>
+    <div class="group">
+      <h4>Operational</h4>
+      <button class="active" onclick="show('dashboard',this)">📊 Executive Dashboard</button>
+      <button onclick="show('intel',this)">🧠 Intel & Signals</button>
+      <button onclick="show('projects',this)">📋 Tasking & Projects</button>
+      <button onclick="show('dependencies',this)">🔗 Dependencies</button>
+      <button onclick="show('tickets',this)">🎫 Issues & Requests</button>
+    </div>
+    <div class="group">
+      <h4>Coordination</h4>
+      <button onclick="show('chat',this)">💬 Secure Channels</button>
+      <button onclick="show('voting',this)">🗳 Decisions & Votes</button>
+      <button onclick="show('notifications',this)">🔔 Notifications</button>
+    </div>
+    <div class="group">
+      <h4>Governance</h4>
+      <button onclick="show('audit',this)">📜 Audit & Compliance</button>
+      <button onclick="show('about',this)">ℹ System Overview</button>
+    </div>
   </nav>  <main>
     <section id="dashboard" class="panel">
-      <h2>Elastic / Kibana Overview</h2>
+      <h2>Executive Dashboard (ELK / Kibana)</h2>
+      <p class="badge">Role-adaptive • Cross-agency • Near-real-time</p>
       <div class="grid">
-        <div class="stat"><span class="badge">Projects</span><strong>12 Active</strong></div>
-        <div class="stat"><span class="badge">Tickets</span><strong>47 Open</strong></div>
-        <div class="stat"><span class="badge">Chat</span><strong>5 Encrypted Channels</strong></div>
-        <div class="stat"><span class="badge">Security</span><strong>Nominal</strong></div>
+        <div class="card"><span class="badge">Operations</span><strong>14 Active Ops</strong><div class="good">On Track</div></div>
+        <div class="card"><span class="badge">Tasking</span><strong>32 Tasks</strong><div class="warn">6 At Risk</div></div>
+        <div class="card"><span class="badge">Issues</span><strong>51 Open</strong><div class="bad">3 Critical</div></div>
+        <div class="card"><span class="badge">Security</span><strong>Green</strong><div class="good">No Alerts</div></div>
       </div>
-      <p style="margin-top:12px; color:var(--muted)">
-        Represents embedded Kibana dashboards aggregating logs and events from all modules.
-      </p>
-    </section><section id="projects" class="panel" hidden>
-  <h2>Project Tracker (Taiga)</h2>
-  <ul>
-    <li>Sprint Alpha — <span class="badge">On Track</span></li>
-    <li>Integration Layer — <span class="badge">At Risk</span></li>
-    <li>Frontend Unification — <span class="badge">Active</span></li>
-  </ul>
+      <div class="panel" style="margin-top:12px">
+        <h3>Operational Timeline</h3>
+        <div class="timeline">
+          <div class="event"><div class="t">12:04</div>Gate triggered for Fusion Upgrade</div>
+          <div class="event"><div class="t">11:58</div>Cross-agency channel created</div>
+          <div class="event"><div class="t">11:41</div>Issue escalated to JTTF Steering</div>
+        </div>
+      </div>
+    </section><section id="intel" class="panel" hidden>
+  <p class="badge">Fusion Cell View • Multi-source • Time-ordered</p>
+  <h2>Intel & Signals (Situational Awareness)</h2>
+  <div class="filters">
+    <select><option>All Regions</option><option>Domestic</option><option>International</option></select>
+    <select><option>All Sources</option><option>HUMINT</option><option>SIGINT</option><option>OSINT</option></select>
+    <input placeholder="Search events" />
+  </div>
+  <table class="table">
+    <tr><th>Time</th><th>Source</th><th>Summary</th><th>Status</th></tr>
+    <tr><td>12:04</td><td>SIGINT</td><td>Encrypted traffic spike – Region SE</td><td class="warn">Review</td></tr>
+    <tr><td>11:52</td><td>HUMINT</td><td>Asset check-in complete</td><td class="good">Logged</td></tr>
+  </table>
+</section>
+
+<section id="projects" class="panel" hidden>
+  <p class="badge">Stage-gated • Authority-scoped • Outcome-driven</p>
+  <h2>Tasking & Projects</h2>
+  <div class="kanban">
+    <div class="lane"><h4>Backlog</h4><div class="task">Data normalization</div></div>
+    <div class="lane"><h4>Active</h4><div class="task">Fusion Upgrade</div><div class="task">Channel policy sync</div></div>
+    <div class="lane"><h4>Blocked</h4><div class="task">Cross-agency auth mapping</div></div>
+  </div>
+</section>
+
+<section id="dependencies" class="panel" hidden>
+  <p class="badge">Cross-agency • Bottleneck-aware</p>
+  <h2>Dependencies & Hand-offs</h2>
+  <table class="table">
+    <tr><th>Upstream</th><th>Downstream</th><th>Risk</th></tr>
+    <tr><td>Infra Council</td><td>Fusion Upgrade</td><td class="warn">Vote Pending</td></tr>
+    <tr><td>Legal Review</td><td>Policy Alignment</td><td class="good">Clear</td></tr>
+  </table>
 </section>
 
 <section id="tickets" class="panel" hidden>
-  <h2>Ticket System (Zammad)</h2>
-  <ul>
-    <li>#1021 — API Auth Failure <span class="badge">High</span></li>
-    <li>#1017 — Chat Bridge Lag <span class="badge">Medium</span></li>
-    <li>#1009 — UI Theme Request <span class="badge">Low</span></li>
-  </ul>
+  <p class="badge">Operational friction intake • Routed by policy</p>
+  <h2>Issues & Requests</h2>
+  <table class="table">
+    <tr><th>ID</th><th>Category</th><th>Description</th><th>Priority</th></tr>
+    <tr><td>#2217</td><td>Access</td><td>Cross-agency role mapping</td><td class="warn">High</td></tr>
+    <tr><td>#2211</td><td>Comms</td><td>Channel authorization mismatch</td><td class="bad">Critical</td></tr>
+  </table>
 </section>
 
 <section id="chat" class="panel" hidden>
-  <h2>Secure Chat (Matrix ⇄ IRC)</h2>
-  <div class="chat-log" id="log">
-    [12:01] &lt;system&gt; Encrypted channel established<br>
+  <p class="badge">End-to-end encrypted • Group-derived • Logged</p>
+  <h2>Secure Channels</h2>
+  <div class="chat-log" id="log">[12:01] &lt;system&gt; Secure channel established<br></div>
+  <div class="chat-input"><input id="msg" placeholder="Encrypted message (mock)" /><button onclick="send()">Send</button></div>
+</section>
+
+<section id="voting" class="panel" hidden>
+  <p class="badge">Policy-triggered • Quorum-aware • Auditable</p>
+  <h2>Decisions & Votes</h2>
+  <div class="grid">
+    <div class="card"><strong>Fusion Upgrade</strong><p class="badge">Infra Council (3)</p><button onclick="castVote('Infra Council','Approve Gate 2')">Approve Gate 2</button></div>
+    <div class="card"><strong>Policy Alignment</strong><p class="badge">JTTF Steering (5)</p><button onclick="castVote('JTTF Steering','Authorize Change')">Authorize</button></div>
   </div>
-  <div class="chat-input">
-    <input id="msg" placeholder="Encrypted message (mock)" />
-    <button onclick="send()">Send</button>
-  </div>
+  <h3>Vote Log</h3>
+  <div class="chat-log" id="voteLog">[system] Voting initialized<br></div>
+</section>
+
+<section id="notifications" class="panel" hidden>
+  <p class="badge">Attention-routing • Priority-aware</p>
+  <h2>Notifications</h2>
+  <ul>
+    <li><span class="warn">⚠</span> Vote required for Fusion Upgrade</li>
+    <li><span class="good">✔</span> Channel access approved</li>
+  </ul>
+</section>
+
+<section id="audit" class="panel" hidden>
+  <p class="badge">Non-repudiation • Oversight-ready</p>
+  <h2>Audit & Compliance</h2>
+  <table class="table">
+    <tr><th>Time</th><th>Actor</th><th>Action</th><th>Context</th></tr>
+    <tr><td>12:02</td><td>User-17</td><td>Voted</td><td>Infra Council / Gate 2</td></tr>
+    <tr><td>11:58</td><td>User-09</td><td>Joined Channel</td><td>Ops-Alpha</td></tr>
+  </table>
 </section>
 
 <section id="about" class="panel" hidden>
-  <h2>About This Mockup</h2>
-  <p>This page visually simulates a unified frontend built from open‑source components:</p>
+  <p class="badge">Executive, Legal, and Oversight Alignment</p>
+  <h2>System Overview</h2>
   <ul>
-    <li><strong>Elastic Stack</strong> — system‑wide analytics and observability</li>
-    <li><strong>Taiga</strong> — agile project tracking</li>
-    <li><strong>Zammad</strong> — ticketing and support workflows</li>
-    <li><strong>Matrix + IRC bridge</strong> — encrypted real‑time communications</li>
+    <li>Single pane of glass for execution, coordination, and oversight</li>
+    <li>Dynamic group-based visibility and authority</li>
+    <li>Stage-gated tasking with embedded governance</li>
+    <li>Full auditability suitable for DNI, DOJ, and inspectors</li>
+    <li>Open-source foundation unified via Elastic Stack</li>
   </ul>
-  <p style="color:var(--muted)">
-    All data shown is static and simulated to demonstrate user flow, layout, and integration concept.
-  </p>
 </section>
 
   </main>
 </div><script>
-  function show(id, btn) {
-    document.querySelectorAll('main section').forEach(s => s.hidden = true);
-    document.getElementById(id).hidden = false;
-    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-
-  function send() {
-    const input = document.getElementById('msg');
-    if (!input.value) return;
-    const log = document.getElementById('log');
-    const t = new Date().toLocaleTimeString();
-    log.innerHTML += `[${t}] <user> ${input.value} (encrypted mock)<br>`;
-    log.scrollTop = log.scrollHeight;
-    input.value = '';
-  }
+  function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+  function send(){const i=document.getElementById('msg');if(!i.value)return;const l=document.getElementById('log');const t=new Date().toLocaleTimeString();l.innerHTML+=`[${t}] <user> ${i.value} (encrypted mock)<br>`;l.scrollTop=l.scrollHeight;i.value='' }
+  function castVote(g,d){const l=document.getElementById('voteLog');const t=new Date().toLocaleTimeString();l.innerHTML+=`[${t}] <user> Voted: ${g} — ${d} (mock)<br>`;l.scrollTop=l.scrollHeight }
 </script></body>
 </html>
