@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrated Operations Platform – MOCKUP</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0e1117;
+      color: #e6e6e6;
+    }
+    header {
+      background: #161b22;
+      padding: 16px 24px;
+      border-bottom: 1px solid #30363d;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    header span {
+      color: #ffcc00;
+      font-size: 12px;
+      display: block;
+      margin-top: 4px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      height: calc(100vh - 72px);
+    }
+    nav {
+      background: #161b22;
+      border-right: 1px solid #30363d;
+      padding: 16px;
+    }
+    nav h3 {
+      font-size: 14px;
+      color: #9da5b4;
+      margin-top: 0;
+    }
+    nav button {
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 10px;
+      background: #21262d;
+      color: #e6e6e6;
+      border: 1px solid #30363d;
+      cursor: pointer;
+      text-align: left;
+    }
+    nav button:hover {
+      background: #30363d;
+    }
+    main {
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .panel {
+      background: #161b22;
+      border: 1px solid #30363d;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panel h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    .tag {
+      display: inline-block;
+      background: #30363d;
+      padding: 2px 8px;
+      font-size: 11px;
+      margin-right: 6px;
+      border-radius: 4px;
+    }
+    .chat-log {
+      background: #0e1117;
+      border: 1px solid #30363d;
+      height: 200px;
+      padding: 8px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .chat-input {
+      display: flex;
+      margin-top: 8px;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 8px;
+      background: #0e1117;
+      border: 1px solid #30363d;
+      color: #e6e6e6;
+    }
+    .chat-input button {
+      padding: 8px 12px;
+      background: #238636;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>Integrated Operations Platform</h1>
+  <span>⚠ MOCKUP UI – Conceptual Frontend for Unified Open‑Source System</span>
+</header><div class="container">
+  <nav>
+    <h3>Modules</h3>
+    <button onclick="showPanel('dashboard')">📊 ELK Dashboard</button>
+    <button onclick="showPanel('projects')">📋 Project Tracker (Taiga)</button>
+    <button onclick="showPanel('tickets')">🎫 Ticketing (Zammad)</button>
+    <button onclick="showPanel('chat')">💬 Secure Chat (Matrix ⇄ IRC)</button>
+    <button onclick="showPanel('about')">ℹ About This Mockup</button>
+  </nav>  <main>
+    <div id="dashboard" class="panel">
+      <h2>ELK / Kibana Insights</h2>
+      <span class="tag">Elasticsearch</span>
+      <span class="tag">Logstash</span>
+      <span class="tag">Kibana</span>
+      <p>
+        This panel represents embedded Kibana dashboards. In production, this would load
+        saved visualizations showing:
+      </p>
+      <ul>
+        <li>Project velocity & sprint health</li>
+        <li>Ticket volumes & SLA compliance</li>
+        <li>Secure chat activity & audit trails</li>
+        <li>Security events & anomalies</li>
+      </ul>
+    </div><div id="projects" class="panel" style="display:none;">
+  <h2>Project Tracker – Taiga</h2>
+  <p>
+    Selected because Taiga is API‑first, lightweight, and well‑suited for agile workflows.
+    This panel would embed or proxy Taiga views:
+  </p>
+  <ul>
+    <li>Epics, stories, and tasks</li>
+    <li>Sprint boards</li>
+    <li>Project‑level metrics fed into ELK</li>
+  </ul>
+</div>
+
+<div id="tickets" class="panel" style="display:none;">
+  <h2>Ticket System – Zammad</h2>
+  <p>
+    Zammad was selected over osTicket due to its modern UI, real‑time updates, and
+    strong API/webhook support.
+  </p>
+  <ul>
+    <li>User support & internal ops tickets</li>
+    <li>Status, priority, SLA tracking</li>
+    <li>All ticket events indexed into Elasticsearch</li>
+  </ul>
+</div>
+
+<div id="chat" class="panel" style="display:none;">
+  <h2>Secure Real‑Time Chat – Matrix ⇄ IRC</h2>
+  <p>
+    This represents a Matrix‑based encrypted chat interface bridged to IRC channels.
+    User identity and encryption keys are derived from UUID + salt.
+  </p>
+
+  <div class="chat-log" id="chatLog">
+    [12:01] &lt;system&gt; Encrypted channel initialized
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type encrypted message (mockup)" />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<div id="about" class="panel" style="display:none;">
+  <h2>About This Mockup</h2>
+  <p>
+    This HTML/JavaScript page is a <strong>conceptual mockup</strong> of a unified frontend
+    integrating three major open‑source systems around the Elastic Stack.
+  </p>
+
+  <h3>Selected Components</h3>
+  <ul>
+    <li><strong>Elastic Stack (ELK + Kibana)</strong> – Central analytics, logging, and insights</li>
+    <li><strong>Taiga</strong> – Agile project tracking with strong API support</li>
+    <li><strong>Zammad</strong> – Modern, real‑time ticketing system</li>
+    <li><strong>Matrix + Element + IRC Bridge</strong> – Encrypted chat with legacy IRC interoperability</li>
+  </ul>
+
+  <h3>Why This Architecture</h3>
+  <ul>
+    <li>All components are open source and self‑hostable</li>
+    <li>Strong API and webhook support for ELK ingestion</li>
+    <li>Unified identity model (UUID + salt)</li>
+    <li>Scalable from small teams to enterprise or operational environments</li>
+  </ul>
+
+  <p>
+    This mockup focuses on layout, module boundaries, and user flow — not final visuals
+    or production security controls.
+  </p>
+</div>
+
+  </main>
+</div><script>
+  function showPanel(id) {
+    document.querySelectorAll('main .panel').forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    if (!input.value) return;
+
+    const log = document.getElementById('chatLog');
+    const time = new Date().toLocaleTimeString();
+    log.innerHTML += `\n[${time}] <user> ${input.value} (encrypted mock)`;
+    log.scrollTop = log.scrollHeight;
+    input.value = '';
+  }
+</script></body>
+</html>
